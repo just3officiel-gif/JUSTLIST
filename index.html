@@ -77,7 +77,7 @@ textarea{min-height:90px;max-height:60vh;overflow:auto}#raw,#imp{min-height:150p
 .fb{background:var(--chip);color:var(--tx);transform:rotateY(180deg);font-size:9.5px;line-height:1.25}
 </style>
 </head>
-<body>
+<body><div id="updbar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:400;background:#d9622b;color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.3)"><span>🔄 Une nouvelle version est prête.</span><button onclick="location.reload()" style="background:#fff;color:#b4491a;border:0;border-radius:10px;padding:8px 12px;font-weight:700;font:inherit;cursor:pointer">Mettre à jour</button></div>
 <div id="home"><div class="row" style="margin-bottom:6px"><input id="gqh" type="search" placeholder="🔎 Rechercher un titre, un acteur, un mot…" autocomplete="off"></div><div id="gh" style="display:none"></div><h1>📚 Just List</h1><div class="grid" id="bubbles"></div><div id="hm"><button class="chip" data-a="trash" id="trb">🗑 Corbeille</button><button class="chip" data-a="bko">💾 Sauvegarder / Charger</button></div><div class="box" id="ncbox"><input id="ncn" placeholder="Nom de la catégorie"><div class="row" style="margin:0"><button class="btn" data-a="mkcat">Créer</button><button class="btn g" data-a="ncx">Annuler</button></div></div></div>
 <button class="btn" id="addh" data-a="newcat" style="display:none">+ Ajouter</button>
 <div id="trv" style="display:none"></div>
@@ -91,7 +91,7 @@ textarea{min-height:90px;max-height:60vh;overflow:auto}#raw,#imp{min-height:150p
 <div class="box" id="invbox"><div class="row" style="justify-content:space-between;margin:0"><h1 style="margin:0">Nouvel article</h1><button class="chip" data-a="add">✕ Fermer</button></div><div class="row" style="margin:0"><button class="chip" id="ikf" data-a="ikfood">🍽️ Alimentaire</button><button class="chip" id="iko" data-a="ikoth">🧰 Non alimentaire</button></div><div id="ifm" style="display:none;gap:8px"><input id="inm" placeholder="Nom du produit (ex. ravioli en boîte)"><input id="iqt" type="number" min="0" value="1" placeholder="Quantité"><div id="ifd" style="display:none;gap:8px"><input id="igr" placeholder="Grammage (ex. 400 g)"><button class="btn g" data-a="inut">🔎 Chercher les infos nutritionnelles</button><div class="two"><input id="ikc" inputmode="decimal" placeholder="Calories /100 g"><input id="ipr" inputmode="decimal" placeholder="Protéines (g)"><input id="igl" inputmode="decimal" placeholder="Glucides (g)"><input id="ili" inputmode="decimal" placeholder="Lipides (g)"></div></div><div id="iot" style="display:none;gap:8px"><input id="idt" placeholder="Détail (couleur, modèle…)"><input id="ibr" placeholder="Marque (libre)"></div><textarea id="irm" rows="2" placeholder="Remarque"></textarea><button class="btn" data-a="iadd">Ajouter</button><div class="st" id="ist"></div></div></div>
 <button class="btn" id="addb" data-a="add">+ Ajouter</button><button class="btn g" id="retb" data-a="back">← Retour</button>
 </div>
-<div id="tmod" style="display:none"></div><div id="bkm"><div class="bkc"><b style="font-size:18px">💾 Sauvegarder et charger</b><div class="st">Le fichier de sauvegarde contient toutes tes catégories, fiches, icônes, positions et la corbeille.</div><button class="btn" data-a="bkexp">⬇️ Sauvegarder (créer un fichier)</button><label class="btn g" style="text-align:center;cursor:pointer;position:relative;overflow:hidden">⬆️ Charger un fichier de sauvegarde<input type="file" id="bkfile" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer"></label><button class="chip" data-a="bktx">📋 Afficher le texte de sauvegarde (copier-coller)</button><div class="st">Si le fichier ne s’ouvre pas : ouvre-le, copie tout son contenu et colle-le ici.</div><textarea id="bktxt" rows="4" placeholder="Colle ici le contenu d’une sauvegarde"></textarea><button class="btn g" id="bkpaste" data-a="bkpaste">Charger ce texte</button><div class="st" id="bkst"></div><button class="btn g" id="bkundo" data-a="bkundo" style="display:none">↩ Annuler la dernière restauration</button><button class="btn g" data-a="bkc">Fermer</button></div></div>
+<div id="tmod" style="display:none"></div><div id="bkm"><div class="bkc"><b style="font-size:18px">💾 Sauvegarder et charger</b><div class="st">Le fichier de sauvegarde contient toutes tes catégories, fiches, icônes, positions et la corbeille.</div><button class="btn" data-a="bkexp">⬇️ Sauvegarder (créer un fichier)</button><label class="btn g" style="text-align:center;cursor:pointer;position:relative;overflow:hidden">⬆️ Charger un fichier de sauvegarde<input type="file" id="bkfile" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer"></label><button class="chip" data-a="bktx">📋 Afficher le texte de sauvegarde (copier-coller)</button><div class="st">Si le fichier ne s’ouvre pas : ouvre-le, copie tout son contenu et colle-le ici.</div><textarea id="bktxt" rows="4" placeholder="Colle ici le contenu d’une sauvegarde"></textarea><button class="btn g" id="bkpaste" data-a="bkpaste">Charger ce texte</button><div class="st" id="bkst"></div><button class="btn g" id="bkundo" data-a="bkundo" style="display:none">↩ Annuler la dernière restauration</button><button class="chip" onclick="(async function(){try{var k=await caches.keys();await Promise.all(k.map(function(x){return caches.delete(x)}));var rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(function(r){return r.unregister()}))}catch(e){}location.reload()})()">🔄 Mettre à jour l’appli</button><button class="btn g" data-a="bkc">Fermer</button></div></div>
 <div id="ach"></div><div id="nmm"></div><div id="bar"></div><div id="more"><div class="mc"><b>✔ Fiche ajoutée</b><div>Voulez-vous en ajouter une autre ?</div><div class="row"><button class="btn" data-a="moreyes">Oui</button><button class="btn g" data-a="moreno">Non</button></div></div></div><div id="gs"></div><div id="zmv"></div>
 <div id="dlg"></div>
 <script>
@@ -440,6 +440,7 @@ if(window.visualViewport){var vv=window.visualViewport;vv.addEventListener("resi
 render();
 </script>
 <script>
+
 (function(){
 var WD="https://www.wikidata.org/w/api.php";
 function mkErr(code,msg){var e=new Error(msg);e.code=code;return e}
@@ -459,7 +460,7 @@ async function findWork(title,year){
   var E=await ents(idl,"claims|labels|descriptions|sitelinks");
   var c=idl.map(function(i){return E[i]}).filter(function(e){return e&&isWork(e)});
   if(!c.length)throw nf();
-  function sc(e){return (nrm(lab(e))==nrm(title)?4:0)+(year&&cyear(e,"P577")==String(year)?2:0)+((cids(e,"P57").length||cids(e,"P161").length)?1:0)}
+  function sc(e){return (nrm(lab(e))==nrm(title)?1000:0)+(year&&cyear(e,"P577")==String(year)?500:0)+Object.keys(e.sitelinks||{}).length+((cids(e,"P57").length||cids(e,"P161").length)?5:0)}
   c.sort(function(a,b){return sc(b)-sc(a)});return c[0];
 }
 async function people(e,maxCast){
@@ -477,15 +478,17 @@ async function people(e,maxCast){
 }
 async function wiki(e){var s=e.sitelinks||{},t=s.frwiki&&s.frwiki.title;if(!t)return "";try{var j=await jget("https://fr.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.replace(/ /g,"_")));var x=String(j.extract||"");var m=x.match(/^(.*?[.!?])(\s+[A-ZÀ-Ý].*?[.!?])?(\s|$)/);return (m?(m[1]+(m[2]||"")):x).trim().slice(0,400)}catch(e2){return ""}}
 async function film(title,year,withDetails){
-  var e=await findWork(title,year),pe=await people(e,5),y=cyear(e,"P577")||String(year||"");
+  var e;if(window.__pick&&window.__pick.kind=="film"&&window.__pick.id){var PE=await ents([window.__pick.id],"claims|labels|descriptions|sitelinks");e=PE[window.__pick.id];window.__pick=null}if(!e)e=await findWork(title,year);
+  var pe=await people(e,5),y=cyear(e,"P577")||String(year||"");
   var r={t:lab(e)||title,y:y,age:"",tags:pe.tags.join(", "),saga:pe.saga,cast:pe.cast,dir:pe.dir};
   r.pitch=withDetails===false?"":await wiki(e);return r;
 }
 async function book(title){
+  var v;if(window.__pick&&window.__pick.kind=="book"&&window.__pick.vol){v=window.__pick.vol;window.__pick=null}else{
   var j=await jget("https://www.googleapis.com/books/v1/volumes?q="+encodeURIComponent("intitle:"+title)+"&maxResults=8&printType=books");
   var it=(j.items||[]).map(function(x){return x.volumeInfo}).filter(Boolean);if(!it.length)throw nf();
   function sc(v){return (nrm(v.title)==nrm(title)?4:0)+(v.language=="fr"?1:0)+(v.description?1:0)+((v.authors||[]).length?1:0)}
-  it.sort(function(a,b){return sc(b)-sc(a)});var v=it[0];
+  it.sort(function(a,b){return sc(b)-sc(a)});v=it[0]}
   var au=(v.authors||[])[0]||"",b="",d="",f="";
   if(au){try{var a=await jget("https://openlibrary.org/search/authors.json?q="+encodeURIComponent(au)+"&limit=1"),ad=a.docs&&a.docs[0];if(ad){b=((String(ad.birth_date||"").match(/\d{4}/)||[""])[0]);d=((String(ad.death_date||"").match(/\d{4}/)||[""])[0]);if(ad.key){var w=await jget("https://openlibrary.org/authors/"+String(ad.key).replace("/authors/","")+"/works.json?limit=4");f=((w.entries||[]).map(function(x){return x.title}).filter(function(t){return nrm(t)!=nrm(v.title)}).slice(0,3)).join("; ")}}}catch(e){}}
   var desc=String(v.description||"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();var m=desc.match(/^(.*?[.!?])(\s+[A-ZÀ-Ý].*?[.!?])?(\s|$)/);desc=(m?(m[1]+(m[2]||"")):desc).slice(0,400);
@@ -525,12 +528,73 @@ async function dataAsk(p){
   throw unav("pas encore de recherche en ligne pour cette catégorie");
 }
 async function askStandalone(p,o){var last;for(var tr=0;tr<3;tr++){try{return await dataAsk(p)}catch(e){last=e;if(!(e&&(e.code=="upstream_error"||e.code=="invalid_json"))||tr==2)throw e;await new Promise(function(r){setTimeout(r,[1500,4000][tr])})}}throw last}
+
+function esc2(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+async function wsearch(q){
+  var j=await jget("https://fr.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&srlimit=10&srinfo=suggestion&srprop=&format=json&origin=*");
+  var titles=((j.query&&j.query.search)||[]).map(function(x){return x.title}),sug=(j.query&&j.query.searchinfo&&j.query.searchinfo.suggestion)||"";
+  var ids=[];if(titles.length){var k=await jget("https://fr.wikipedia.org/w/api.php?action=query&prop=pageprops&ppprop=wikibase_item&titles="+encodeURIComponent(titles.join("|"))+"&format=json&origin=*");var pg=(k.query&&k.query.pages)||{};Object.keys(pg).forEach(function(id){var w=pg[id].pageprops&&pg[id].pageprops.wikibase_item;if(w)ids.push(w)})}
+  return {ids:ids,sug:sug};
+}
+async function candFilms(q){
+  var ids=[],sug="";
+  try{ids=ids.concat(await search(q))}catch(e){}
+  try{var w=await wsearch(q+" film");ids=ids.concat(w.ids);sug=w.sug}catch(e){}
+  var list=ids.filter(function(x,i){return ids.indexOf(x)==i}).slice(0,16),dym="";
+  if(!list.length&&sug){dym=sug;try{list=(await search(sug)).concat((await wsearch(sug+" film")).ids)}catch(e){}list=list.filter(function(x,i){return list.indexOf(x)==i}).slice(0,16)}
+  if(!list.length)return {cands:[],dym:dym};
+  var E=await ents(list,"claims|labels|descriptions|sitelinks"),W=list.map(function(i){return E[i]}).filter(function(e){return e&&isWork(e)});
+  var dids=[];W.forEach(function(e){var d=cids(e,"P57")[0];if(d&&dids.indexOf(d)<0)dids.push(d)});
+  var D=dids.length?await ents(dids,"labels"):{},nq=nrm(q);
+  var C=W.map(function(e){var d=cids(e,"P57")[0],dn=d?lab(D[d]):"",t=lab(e),y=cyear(e,"P577");
+    var s=Object.keys(e.sitelinks||{}).length+(nrm(t)==nq?1000:0)+(dn&&nq.indexOf(nrm(dn.split(" ").pop()))>=0?800:0)+(y&&nq.indexOf(y)>=0?500:0);
+    return {id:e.id,title:t,year:y,dir:dn,desc:descr(e),kind:"film",s:s}});
+  C.sort(function(a,b){return b.s-a.s});return {cands:C.slice(0,6),dym:dym};
+}
+async function candBooks(q){
+  var j=await jget("https://www.googleapis.com/books/v1/volumes?q="+encodeURIComponent(q)+"&maxResults=12&printType=books");
+  var seen={},C=[];(j.items||[]).forEach(function(x){var v=x.volumeInfo;if(!v||!v.title)return;var k=nrm(v.title)+"|"+nrm((v.authors||[])[0]||"");if(seen[k])return;seen[k]=1;C.push({title:v.title,year:((String(v.publishedDate||"").match(/\d{4}/)||[""])[0]),dir:(v.authors||[]).slice(0,2).join(", "),desc:"",kind:"book",vol:v,s:(nrm(v.title)==nrm(q)?1000:0)+(v.language=="fr"?10:0)+(v.description?5:0)})});
+  C.sort(function(a,b){return b.s-a.s});return {cands:C.slice(0,6),dym:""};
+}
+function pickUI(res,q){
+  return new Promise(function(resolve){
+    var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 14px;overflow:auto";
+    var h='<div style="background:var(--card,#fff);color:var(--tx,#222);border-radius:16px;padding:14px;width:100%;max-width:520px;display:grid;gap:8px"><b style="font-size:17px">Lequel veux-tu ajouter ?</b>';
+    if(res.dym)h+='<div style="font-size:13px">Pas de résultat pour « '+esc2(q)+' ». Résultats pour « '+esc2(res.dym)+' » :</div>';
+    res.cands.forEach(function(c,i){h+='<button data-i="'+i+'" style="text-align:left;border:1px solid var(--bd,#ddd);background:var(--chip,#f3efe8);color:inherit;border-radius:12px;padding:10px;font:inherit;cursor:pointer"><b>'+esc2(c.title)+'</b>'+(c.year?' <span>('+esc2(c.year)+')</span>':'')+(c.dir?'<div style="font-size:13px;opacity:.8">'+(c.kind=="film"?"Réalisé par ":"De ")+esc2(c.dir)+'</div>':'')+(c.desc?'<div style="font-size:12px;opacity:.65">'+esc2(c.desc)+'</div>':'')+'</button>'});
+    h+='<button data-i="x" style="border:0;background:transparent;color:inherit;font:inherit;padding:8px;cursor:pointer;opacity:.8">Annuler</button></div>';
+    o.innerHTML=h;document.body.appendChild(o);
+    o.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b&&e.target!==o)return;var i=b?b.getAttribute("data-i"):"x";o.remove();resolve(i=="x"?null:res.cands[Number(i)])});
+  });
+}
+var _lk=lookup;
+lookup=async function(raw){
+  if(raw||imping||busy)return _lk(raw);
+  var n=g("nt").value.trim();if(!n)return;
+  var c=cat(),path=c?cpath(c):"";
+  var kind=/livre/i.test(path)?"book":/film|série|serie/i.test(path)?"film":"";
+  if(!kind||(/série|serie/i.test(path)&&(path.match(/›/g)||[]).length>=2))return _lk(false);
+  var st=g("st");st.textContent="Recherche des correspondances…";
+  var res;try{res=kind=="book"?await candBooks(n):await candFilms(n)}catch(e){st.textContent="La recherche n’a pas abouti ("+((e&&e.message)||"réseau")+"). Réessaie dans un instant.";return}
+  if(!res.cands.length){st.textContent="Aucun résultat pour « "+n+" ». Essaie avec moins de mots ou une autre orthographe.";return}
+  var ch=res.cands.length==1&&!res.dym?res.cands[0]:await pickUI(res,n);
+  st.textContent="";if(!ch)return;
+  window.__pick=ch;g("nt").value=ch.title||n;
+  try{await _lk(false)}finally{window.__pick=null}
+};
+
 window.__dataAsk=dataAsk;
 ask=askStandalone;
 var _ew=errWhy;errWhy=function(e){if(e&&e.code=="unavailable")return e.message;if(e&&e.code=="not_found")return "titre non reconnu";return _ew(e)};
 })();
 
-if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").catch(function(){})}
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){navigator.serviceWorker.register("sw.js").then(function(reg){
+  function show(){var b=document.getElementById("updbar");if(b)b.style.display="flex"}
+  if(reg.waiting&&navigator.serviceWorker.controller)show();
+  reg.addEventListener("updatefound",function(){var w=reg.installing;if(w)w.addEventListener("statechange",function(){if(w.state=="installed"&&navigator.serviceWorker.controller)show()})});
+  reg.update().catch(function(){});setInterval(function(){reg.update().catch(function(){})},60000);
+}).catch(function(){})}
+
 </script>
 </body>
 </html>
